@@ -43,4 +43,10 @@ satellite-installer --scenario satellite --foreman-initial-organization "Acme Or
 useradd rhel
 ```
 
-Copy the manifest into /home/myee.
+# Copy the manifest into /home/myee.
+
+```bash
+gcloud config set compute/zone "us-central1-a"
+
+gcloud compute scp Downloads/manifest_satellite-6.11-instruqt_20220808T154420Z.zip satellite-update:/home/myee/
+```
