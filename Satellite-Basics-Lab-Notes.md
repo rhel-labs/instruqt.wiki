@@ -34,6 +34,10 @@ dnf module enable satellite:el8
 dnf update -y
 dnf install satellite
 ```
+# Run the satellite installer.
+```bash
+satellite-installer --scenario satellite --foreman-initial-organization "Acme Org" --foreman-initial-location "Vancouver" --foreman-initial-admin-username admin --foreman-initial-admin-password bc31c9a6-9ff0-11ec-9587-00155d1b0702
+```
 
 ```
 useradd rhel
