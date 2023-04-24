@@ -50,3 +50,13 @@ gcloud config set compute/zone "us-central1-a"
 
 gcloud compute scp Downloads/manifest_satellite-6.11-instruqt_20220808T154420Z.zip satellite-update:/home/myee/
 ```
+
+# Launch a VM based on Image Builder image in console.redhat.com
+
+```bash
+
+gcloud compute instances create satellite \
+  --image-project red-hat-image-builder \
+  --image composer-api-79bd7bcf-5265-4286-xxxx \
+  --zone us-central1-a
+```
