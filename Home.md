@@ -1,1 +1,1 @@
-Welcome to the instruqt wiki!
+# Welcome to the instruqt wiki
