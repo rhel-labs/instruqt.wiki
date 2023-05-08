@@ -60,3 +60,9 @@ gcloud compute instances create satellite \
   --image composer-api-79bd7bcf-5265-4286-xxxx \
   --zone us-central1-a
 ```
+
+# Install rhel-system-roles
+
+```bash
+dnf install -y rhel-system-roles
+```
