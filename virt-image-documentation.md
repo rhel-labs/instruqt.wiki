@@ -1,9 +1,50 @@
 ## What is it?
 An image of RHEL containing KVM is used for a subset of labs. In other words, virtual machines are nested in VMs provisioned in Instruqt for some labs. 
 
-## Nest virtualization labs
+## Nested virtualization labs
+This is a list of labs that currently use the virt image.
+
+convert2rhel
+edge-management
+firewall-system-role
+networking-basics
+imagebuilder-service
 
 ## Image creation process
+1) Create image in Insights Image Builder. 
+2) Add extra software from this [list](https://github.com/rhel-labs/instruqt/wiki/GCP-Image-Creation#virt-image-compose).
+3) Export image to TMM GCP project `tmm-instruqt-11-26-2021`.
+4) Sanity check the image by logging into it. Provision a VM from the image in GCP.
+    1) Check that the Instruqt SSH public key is added to `/root/.ssh/authorized_hosts`
+    2) Ensure that the following VM qcow2 files are available in `/var/lib/libvirt/images`
+        - `composer-api-ee3492f7-5d95-4c1b-a223-bbf04b9adef4-disk.qcow2`
+        - `vm1`
+        - `rhel07`
+        - `centos`
+    3) Check that these qcow2 VMs have been imported into the `virtual machines` application in Web Console. If not, import them.
+    4) Virt images require a special set up script. The `setup-<hostname>` script must contain the following
+        - `virsh start <vm name>`
+        - We need to wait for the VM to boot and the NIC to come online. To figure out if the NIC is online, we'll run a one-line script that looks for the NIC based on its MAC address.
 
+```bash
+while ! [ $( arp -an | grep 52:54:00:68:79:84 | awk '{print $2}' | tr -d '()' )  ]; do echo "Waiting for arp to return centos MAC address."; sleep 10; done;
+echo "$( arp -an | grep 52:54:00:68:79:84 | awk '{print $2}' | tr -d '()' ) centos" >> /etc/hosts
+```
+
+        - Here's a list of the MAC addresses.
+
+```bash
+# MAC Addresses
+# vm1:          52:54:00:d6:0c:72
+# centos:       52:54:00:68:79:84
+# converted:    52:54:00:87:d3:fc
+# rhel07:       52:54:00:02:ce:bb
+# rhel08:       52:54:00:43:26:d3
+# rhel09:       52:54:00:7f:e1:4e
+# upgraded08:   52:54:00:22:37:93
+# upgraded09:   52:54:00:e6:14:ee
+```
+
+        - For more information, see this [script](https://github.com/rhel-labs/instruqt/blob/master/convert2rhel/track_scripts/setup-host)
 ## Software
 See [this page](https://github.com/rhel-labs/instruqt/wiki/GCP-Image-Creation#virt-image-compose)
