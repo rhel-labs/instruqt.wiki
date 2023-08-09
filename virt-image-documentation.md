@@ -39,12 +39,14 @@ imagebuilder-service
         - `upgraded08`
         - `upgraded09`
     4) Check that these qcow2 VMs have been imported into the `virtual machines` application in Web Console. If not, import them. **Make sure each VM is using an e1000 NIC.**
+    5) Set the rhel user credentials to `redhat`.
     
     ## Virt image scripting 
     
+    #### Hosts file
     Virt images require a special set up script. The `setup-<hostname>` script must contain the following
         - `virsh start <vm name>`
-        - We need to wait for the VM to boot and the NIC to come online. To figure out if the NIC is online, we'll run a one-line script that looks for the NIC based on its MAC address.
+        - We need to wait for the VM to boot and the NIC to come online. To figure out if the NIC is online, we'll run a one-line script that looks for the NIC based on its MAC address. As well, this script will append the IP address matching the specified MAC address to the VM name into the `/etc/hosts` file.
 
     ```bash
     while ! [ $( arp -an | grep 52:54:00:68:79:84 | awk '{print $2}' | tr -d '()' )  ]; do echo "Waiting for arp to return centos MAC address."; sleep 10; done;
@@ -66,5 +68,17 @@ imagebuilder-service
     ```
 
     For more information, see this [script](https://github.com/rhel-labs/instruqt/blob/master/convert2rhel/track_scripts/setup-host)
+
+    #### Instruqt VM terminal
+    The Instruqt VM terminal requires the terminal tab look like this:
+    ```
+    tabs:
+    - title: centos
+      type: terminal
+      hostname: host
+      cmd: ssh -o "StrictHostKeyChecking no" root@centos
+    ```
+
+    The `cmd` key-value pair creates a tab in Instruqt that creates an SSH session with the VM.
 ## Software
 See [this page](https://github.com/rhel-labs/instruqt/wiki/GCP-Image-Creation#virt-image-compose)
