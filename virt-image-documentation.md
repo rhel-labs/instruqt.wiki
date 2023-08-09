@@ -40,25 +40,25 @@ imagebuilder-service
         - `virsh start <vm name>`
         - We need to wait for the VM to boot and the NIC to come online. To figure out if the NIC is online, we'll run a one-line script that looks for the NIC based on its MAC address.
 
-            ```bash
-            while ! [ $( arp -an | grep 52:54:00:68:79:84 | awk '{print $2}' | tr -d '()' )  ]; do echo "Waiting for arp to return centos MAC address."; sleep 10; done;
-            echo "$( arp -an | grep 52:54:00:68:79:84 | awk '{print $2}' | tr -d '()' ) centos" >> /etc/hosts
-            ```
+    ```bash
+    while ! [ $( arp -an | grep 52:54:00:68:79:84 | awk '{print $2}' | tr -d '()' )  ]; do echo "Waiting for arp to return centos MAC address."; sleep 10; done;
+    echo "$( arp -an | grep 52:54:00:68:79:84 | awk '{print $2}' | tr -d '()' ) centos" >> /etc/hosts
+    ```
 
-        - Here's a list of the MAC addresses.
+    Here's a list of the MAC addresses.
 
-            ```bash
-            # MAC Addresses
-            # vm1:          52:54:00:d6:0c:72
-            # centos:       52:54:00:68:79:84
-            # converted:    52:54:00:87:d3:fc
-            # rhel07:       52:54:00:02:ce:bb
-            # rhel08:       52:54:00:43:26:d3
-            # rhel09:       52:54:00:7f:e1:4e
-            # upgraded08:   52:54:00:22:37:93
-            # upgraded09:   52:54:00:e6:14:ee
-            ```
+    ```bash
+    # MAC Addresses
+    # vm1:          52:54:00:d6:0c:72
+    # centos:       52:54:00:68:79:84
+    # converted:    52:54:00:87:d3:fc
+    # rhel07:       52:54:00:02:ce:bb
+    # rhel08:       52:54:00:43:26:d3
+    # rhel09:       52:54:00:7f:e1:4e
+    # upgraded08:   52:54:00:22:37:93
+    # upgraded09:   52:54:00:e6:14:ee
+    ```
 
-        - For more information, see this [script](https://github.com/rhel-labs/instruqt/blob/master/convert2rhel/track_scripts/setup-host)
+    For more information, see this [script](https://github.com/rhel-labs/instruqt/blob/master/convert2rhel/track_scripts/setup-host)
 ## Software
 See [this page](https://github.com/rhel-labs/instruqt/wiki/GCP-Image-Creation#virt-image-compose)
