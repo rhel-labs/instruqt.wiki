@@ -21,8 +21,14 @@ imagebuilder-service
 2) Add extra software from this [list](https://github.com/rhel-labs/instruqt/wiki/GCP-Image-Creation#virt-image-compose).
 3) Export image to TMM GCP project `tmm-instruqt-11-26-2021`.
 4) Sanity check the image by logging into it. Provision a VM from the image in GCP.
-    1) Check that the Instruqt SSH public key is added to `/root/.ssh/authorized_hosts`
-    2) Ensure that the following VM qcow2 files are available in `/var/lib/libvirt/images`
+    1) Launch the image with the following command to enable nested virtualization.
+
+    ```bash
+    gcloud compute instances create virt-test-jul26-2 --enable-nested-virtualization --zone=us-central1-a --min-cpu-platform="Intel Haswell" --image=projects/tmm-instruqt-11-26-2021/global/images/virt-rhel-9-2-07-26-2023-2-imagebuilder
+    ```
+
+    2) Check that the Instruqt SSH public key is added to `/root/.ssh/authorized_hosts`
+    3) Ensure that the following VM qcow2 files are available in `/var/lib/libvirt/images`
         - `composer-api-ee3492f7-5d95-4c1b-a223-bbf04b9adef4-disk.qcow2`
         - `vm1`
         - `rhel07`
@@ -32,7 +38,7 @@ imagebuilder-service
         - `rhel09`
         - `upgraded08`
         - `upgraded09`
-    3) Check that these qcow2 VMs have been imported into the `virtual machines` application in Web Console. If not, import them. **Make sure each VM is using an e1000 NIC.**
+    4) Check that these qcow2 VMs have been imported into the `virtual machines` application in Web Console. If not, import them. **Make sure each VM is using an e1000 NIC.**
     
     ## Virt image scripting 
     
