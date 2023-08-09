@@ -32,7 +32,7 @@ imagebuilder-service
         - `rhel09`
         - `upgraded08`
         - `upgraded09`
-    3) Check that these qcow2 VMs have been imported into the `virtual machines` application in Web Console. If not, import them.
+    3) Check that these qcow2 VMs have been imported into the `virtual machines` application in Web Console. If not, import them. **Make sure each VM is using an e1000 NIC.**
     
     ## Virt image scripting 
     
