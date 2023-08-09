@@ -21,8 +21,16 @@ imagebuilder-service
         - `vm1`
         - `rhel07`
         - `centos`
+        - `converted`
+        - `rhel08`
+        - `rhel09`
+        - `upgraded08`
+        - `upgraded09`
     3) Check that these qcow2 VMs have been imported into the `virtual machines` application in Web Console. If not, import them.
-    4) Virt images require a special set up script. The `setup-<hostname>` script must contain the following
+    
+    ## Virt image scripting 
+    
+    Virt images require a special set up script. The `setup-<hostname>` script must contain the following
         - `virsh start <vm name>`
         - We need to wait for the VM to boot and the NIC to come online. To figure out if the NIC is online, we'll run a one-line script that looks for the NIC based on its MAC address.
 
