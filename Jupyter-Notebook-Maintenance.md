@@ -39,6 +39,17 @@ If you wish to script the activation of your notebook, run the following command
 ```bash
 nohup conda run -n jupyter-env jupyter notebook --ip=* --no-browser --allow-root -NotebookApp.password='redhat' -NotebookApp.token='redhat' --notebook-dir="/root/jupyter_source" </dev/null >/dev/null 2>&1 &
 ```
+> Note: In this example, the notebook login token/password will be set to `redhat` and it will listen on all IP addresses. Don't use this configuration in production.
+
+When you configure the notebook as a tab within Instruqt, do it like this:
+<pre class="file">
+- title: Juypter Notebook
+  type: service
+  hostname: rhel
+  port: 8888
+  new_window: true
+</pre>
+
 ## Importing the Notebook into the lab
 ### Fetching from the web
 ### Hardcoding the Notebook
