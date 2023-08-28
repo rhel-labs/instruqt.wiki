@@ -6,3 +6,10 @@ As of 28 August 2023, the following labs contain Jupyter Notebooks:
 * PyTorch
 * TensorFlow
 * Managing Jupyter Notebooks
+
+# Adding Jupyter Notebooks to a lab
+## Configuring the lab environment
+## Importing the Notebook into the lab
+### Fetching from the web
+### Hardcoding the Notebook
+## 
