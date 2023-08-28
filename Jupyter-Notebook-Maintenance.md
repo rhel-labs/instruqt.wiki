@@ -31,7 +31,8 @@ Next, install JupyterLab and Matplotlib. While Matplotlib is not required, many 
 ```bash
 conda run -n jupyter-env pip install jupyter matplotlib
 ```
-Finally, run the following command to activate the Notebook:
+### Activating the Notebook
+Run the following command to activate the Notebook:
 ```bash
 conda run -n jupyter-env jupyter notebook --ip=* --no-browser --allow-root -NotebookApp.password='redhat' -NotebookApp.token='redhat' --notebook-dir="/root/jupyter_source"
 ```
@@ -52,5 +53,14 @@ When you configure the notebook as a tab within Instruqt, do it like this:
 
 ## Importing the Notebook into the lab
 ### Fetching from the web
-### Hardcoding the Notebook
-## 
+Fetch a notebook like this:
+```bash
+wget --directory-prefix=/root/jupyter_source/ <url-to-raw-notebook>
+```
+### Hard-coding the Notebook
+Will the intern recommends just hard-coding the notebook because it makes life easier. Hardcode the notebook by inserting the following command into an Instruqt setup script:
+```bash
+tee /root/jupyter_source/notebook_name.ipynb << EOF
+<< Raw Notebook text >>
+EOF
+```
