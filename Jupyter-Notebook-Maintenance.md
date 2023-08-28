@@ -64,3 +64,6 @@ tee /root/jupyter_source/notebook_name.ipynb << EOF
 << Raw Notebook text >>
 EOF
 ```
+
+# Storing Jupyter Notebooks in the Git Repository
+Store Jupyter Notebook files inside the assets folder for the relevant labs. This way, the Notebook can be easily edited. After making edits, copy and paste the raw text from the Notebook file into the setup script.
