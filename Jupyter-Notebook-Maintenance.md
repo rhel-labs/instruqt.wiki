@@ -37,7 +37,7 @@ conda run -n jupyter-env jupyter notebook --ip=* --no-browser --allow-root -Note
 ```
 If you wish to script the activation of your notebook, run the following command to activate the notebook in the background:
 ```bash
-nohup conda run -n jupyter-env jupyter notebook --ip=* --no-browser --allow-root -NotebookApp.password='redhat' -NotebookApp.token='redhat' --notebook-dir="/root/tensorflow" </dev/null >/dev/null 2>&1 &
+nohup conda run -n jupyter-env jupyter notebook --ip=* --no-browser --allow-root -NotebookApp.password='redhat' -NotebookApp.token='redhat' --notebook-dir="/root/jupyter_source" </dev/null >/dev/null 2>&1 &
 ```
 ## Importing the Notebook into the lab
 ### Fetching from the web
