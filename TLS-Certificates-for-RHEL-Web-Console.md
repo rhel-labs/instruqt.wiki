@@ -35,3 +35,5 @@ rm /etc/cockpit/ws-certs.d/0*
 #restart cockpit to apply the changs
 systemctl restart cockpit
 ```
+# Why should we sign TLS certificates?
+Without signed TLS certificates, users receive security warnings from their browser when connecting to the RHEL Web Console. This hurts product experience and makes the lab experience less consistent. Signing the TLS certificates helps lab users and makes labs better.
