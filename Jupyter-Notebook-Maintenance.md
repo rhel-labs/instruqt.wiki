@@ -58,7 +58,7 @@ Fetch a notebook like this:
 wget --directory-prefix=/root/jupyter_source/ <url-to-raw-notebook>
 ```
 ### Hard-coding the Notebook
-Will the intern recommends just hard-coding the notebook because it makes life easier. Hardcode the notebook by inserting the following command into an Instruqt setup script:
+[Will the intern](https://github.com/wkibbe) recommends just hard-coding the notebook because it makes life easier. Hardcode the notebook by inserting the following command into an Instruqt setup script:
 ```bash
 tee /root/jupyter_source/notebook_name.ipynb << EOF
 << Raw Notebook text >>
