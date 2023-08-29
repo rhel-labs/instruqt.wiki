@@ -1,1 +1,1 @@
-Welcome to the instruqt wiki!
+Welcome to the Instruqt wiki! This wiki contains documentation relevant to the creation and maintenance of Red Hat Enterprise Linux labs.
