@@ -1,7 +1,7 @@
-# Why are we using Tmux?
-Tmux is used in RHEL labs to facilitate the preservation of the terminal between steps in Instruqt. Without Tmux, the user's terminal would be cleared when they proceed to the next step.
+# Why are we using tmux?
+tmux is used in RHEL labs to facilitate the preservation of the terminal between steps in Instruqt. Without tmux, the user's terminal would be cleared when they proceed to the next step.
 
-# How should we configure Tmux?
+# How should we configure tmux?
 In the `setup-rhel` script for each lab, include the following section
 ```bash
 #set up tmux so it has to restart itself whenever the system reboots
