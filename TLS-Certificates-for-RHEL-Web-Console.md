@@ -1,5 +1,5 @@
 # Enabling signed TLS/SSL certificates for the RHEL Web Console/Cockpit
-To obtain and configure a properly-signed TLS certificate for the RHEL web console, add the following to the `setup-rhel` script:
+To obtain and configure a properly-signed TLS certificate for the RHEL web console on RHEL 9, add the following to the `setup-rhel` script:
 ```bash
 # set up SSL for certificate signing
 
