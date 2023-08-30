@@ -2,3 +2,9 @@ Welcome to the Instruqt wiki! This wiki contains documentation relevant to the c
 
 Check out the labs here:
 [https://www.redhat.com/en/interactive-labs/enterprise-linux](https://www.redhat.com/en/interactive-labs/enterprise-linux)
+
+Learn more about Red Hat Enterprise Linux here:
+[https://www.redhat.com/en/technologies/linux-platforms/enterprise-linux](https://www.redhat.com/en/technologies/linux-platforms/enterprise-linux)
+
+Learn about how you can obtain a free Red Hat Enterprise Linux subscription here:
+[https://developers.redhat.com/articles/faqs-no-cost-red-hat-enterprise-linux](https://developers.redhat.com/articles/faqs-no-cost-red-hat-enterprise-linux)
