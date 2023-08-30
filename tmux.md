@@ -1,7 +1,7 @@
 # Why are we using tmux?
 tmux is used in RHEL labs to facilitate the preservation of the terminal between steps in Instruqt. Without tmux, the user's terminal would be cleared when they proceed to the next step.
 
-## Attaching to tmux sessions in Instruqt
+# Attaching to tmux sessions in Instruqt
 The presence of tmux only affects the terminal tab. Configure it in the tabs section of the assignment file like this :
 <pre class="file">
 - title: Terminal
