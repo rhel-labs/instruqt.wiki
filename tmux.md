@@ -1,6 +1,15 @@
 # Why are we using tmux?
 tmux is used in RHEL labs to facilitate the preservation of the terminal between steps in Instruqt. Without tmux, the user's terminal would be cleared when they proceed to the next step.
 
+## Attaching to tmux sessions in Instruqt
+The presence of tmux only affects the terminal tab. Configure it in the tabs section of the assignment file like this :
+<pre class="file">
+- title: Terminal
+  type: terminal
+  hostname: rhel
+  cmd: tmux attach-session -t "rhel-session" > /dev/null 2>&1
+</pre>
+
 # How should we configure tmux?
 In the `setup-rhel` script for each lab, include the following section
 ```bash
@@ -41,12 +50,3 @@ tmux unbind -n MouseDown3Pane # disable tmux's mapping for the right click butto
 echo "@reboot ~/startup-tmux.sh" | crontab -
 </pre>
 4. Finally, we run the script at the beginning of the lab to configure the lab environment.
-
-## Attaching to tmux sessions in Instruqt
-The presence of tmux only affects the terminal tab. Configure it in the tabs section of the assignment file like this :
-<pre class="file">
-- title: Terminal
-  type: terminal
-  hostname: rhel
-  cmd: tmux attach-session -t "rhel-session" > /dev/null 2>&1
-</pre>
