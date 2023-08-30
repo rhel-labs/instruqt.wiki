@@ -41,3 +41,12 @@ tmux unbind -n MouseDown3Pane # disable tmux's mapping for the right click butto
 echo "@reboot ~/startup-tmux.sh" | crontab -
 </pre>
 4. Finally, we run the script at the beginning of the lab to configure the lab environment.
+
+## Attaching to tmux sessions in Instruqt
+The presence of tmux only affects the terminal tab. Configure it in the tabs section of the assignment file like this :
+<pre class="file">
+- title: Terminal
+  type: terminal
+  hostname: rhel
+  cmd: tmux attach-session -t "rhel-session" > /dev/null 2>&1
+</pre>
