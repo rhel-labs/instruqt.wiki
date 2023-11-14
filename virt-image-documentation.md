@@ -31,7 +31,7 @@ imagebuilder-service
     1) Launch the image with the following command to enable nested virtualization.
 
     ```bash
-    gcloud compute instances create virt-test-jul26-2 --enable-nested-virtualization --zone=us-central1-a --min-cpu-platform="Intel Haswell" --image=projects/tmm-instruqt-11-26-2021/global/images/virt-rhel-9-2-07-26-2023-2-imagebuilder
+    gcloud compute instances create stratis-test --enable-nested-virtualization --image=projects/tmm-instruqt-11-26-2021/global/images/virt-rhel-9-2-10-11-23-2 --boot-disk-size=80GB --machine-type=n1-standard-4
     ```
 
     2) Check that the Instruqt SSH public key is added to `/root/.ssh/authorized_hosts`
