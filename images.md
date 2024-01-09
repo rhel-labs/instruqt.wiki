@@ -5,6 +5,11 @@ Red Hat Enterprise Linux
 image: projects/tmm-instruqt-11-26-2021/global/images/rhel-9-3-11-14-23
 ```
 
+Red Hat Enterprise Linux (EUS)
+```
+image: projects/tmm-instruqt-11-26-2021/global/images/rhel-9-0-eus-2024-01-09
+```
+
 Red Hat Enterprise Linux with virt
 ```
 image: projects/tmm-instruqt-11-26-2021/global/images/virt-rhel-9-3-11-17-23-v2
