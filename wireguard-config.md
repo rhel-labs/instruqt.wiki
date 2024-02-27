@@ -65,3 +65,5 @@ PersistentKeepalive = 20
 ```
 nmcli con import type wireguard file /etc/wireguard/wg0.conf
 ```
+
+## Destroy and re-import wireguard file on wireguard server aka satellite
