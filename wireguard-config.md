@@ -23,5 +23,45 @@ wg genkey | tee privatekey | wg pubkey > publickey
 
 ## Add the public key to the wireguard server wg0.conf
 
-## Create wg0.conf file on host
+```
+# satellite
+[Interface]
+Address = 192.0.2.1
+ListenPort = 51820
+PrivateKey = 6LXqhMZXv1vrZolWq2GpU5fCmDnFZgkBm6kkoCfIW3M=
 
+# rhel1
+[Peer]
+PublicKey = tDS5lI+Dbf0I+p49bCjKJ+Q7QIrzwh3B1Zx3gxWXzFM=
+AllowedIPs = 192.0.2.2/32
+
+# rhel2
+[Peer]
+PublicKey = vZzGfBInJWpI7U1KwjNLdNn0z/rjVAeHJjJX093Dxys=
+AllowedIPs = 192.0.2.3/32
+
+# satellite-2
+[Peer]
+PublicKey = r4AnEsHQaftmMX27FRib6CK0NoMyjgUnxS6Pdbf5ZxQ=
+AllowedIPs = 192.0.2.4/32
+```
+
+## Create wg0.conf file on host (satellite-2)
+
+```
+[Interface]
+Address = 192.0.2.4/24
+PrivateKey = OPrKoTtOa4mXnAfYcqrNui+mh5lUslMR9Kzfwfclq2E=
+
+[Peer]
+PublicKey = 1Y7yWRJZxLK3kKKwGLPffsSf/E2nw6mxHg+yvnfvOV4=
+AllowedIPs = 192.0.2.0/24
+Endpoint = 10.128.0.52:51820
+PersistentKeepalive = 20
+```
+
+## Create the wg0 interface.
+
+```
+nmcli con import type wireguard file /etc/wireguard/wg0.conf
+```
