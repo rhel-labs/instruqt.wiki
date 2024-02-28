@@ -67,3 +67,14 @@ nmcli con import type wireguard file /etc/wireguard/wg0.conf
 ```
 
 ## Destroy and re-import wireguard file on wireguard server aka satellite
+
+```
+[root@satellite-server-advanced wireguard]# nmcli con del wg0
+Connection 'wg0' (7307dac1-46cf-41f4-8d17-ce68ba06cacd) successfully deleted.
+[root@satellite-server-advanced wireguard]# nmcli con import type wireguard file /etc/wireguard/wg0.conf
+Connection 'wg0' (57a21226-fbc3-40e7-a086-1f0ae09b9c1f) successfully added.
+[root@satellite-server-advanced wireguard]# nmcli con sho
+NAME                UUID                                  TYPE       DEVICE
+Wired connection 1  7c3f1870-02d8-36ad-8ee7-f3186b13a327  ethernet   eth0
+wg0                 57a21226-fbc3-40e7-a086-1f0ae09b9c1f  wireguard  wg0
+```
