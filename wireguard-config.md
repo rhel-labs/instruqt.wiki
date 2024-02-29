@@ -44,6 +44,11 @@ AllowedIPs = 192.0.2.3/32
 [Peer]
 PublicKey = r4AnEsHQaftmMX27FRib6CK0NoMyjgUnxS6Pdbf5ZxQ=
 AllowedIPs = 192.0.2.4/32
+
+# capsule
+[Peer]
+PublicKey = uTwxPNMJEn0ArFXxZN8VhZIqo1xKc/mLJtkj86oJMWQ=
+AllowedIPs = 192.0.2.5/32
 ```
 
 ## Create wg0.conf file on host (satellite-2)
@@ -60,6 +65,19 @@ Endpoint = 10.128.0.52:51820
 PersistentKeepalive = 20
 ```
 
+### Capsule
+
+```
+[Interface]
+Address = 192.0.2.5/24
+PrivateKey = 8PElRmDB+qgplOZoFZX5JKRhXNrVKuu6HXL3CD9Yl10=
+
+[Peer]
+PublicKey = 1Y7yWRJZxLK3kKKwGLPffsSf/E2nw6mxHg+yvnfvOV4=
+AllowedIPs = 192.0.2.0/24
+Endpoint = 10.128.0.52:51820
+PersistentKeepalive = 20
+```
 ## Create the wg0 interface.
 
 ```
@@ -77,4 +95,13 @@ Connection 'wg0' (57a21226-fbc3-40e7-a086-1f0ae09b9c1f) successfully added.
 NAME                UUID                                  TYPE       DEVICE
 Wired connection 1  7c3f1870-02d8-36ad-8ee7-f3186b13a327  ethernet   eth0
 wg0                 57a21226-fbc3-40e7-a086-1f0ae09b9c1f  wireguard  wg0
+```
+
+## Capsule config
+
+```
+[root@capsule wireguard]# cat privatekey
+8PElRmDB+qgplOZoFZX5JKRhXNrVKuu6HXL3CD9Yl10=
+[root@capsule wireguard]# cat publickey
+uTwxPNMJEn0ArFXxZN8VhZIqo1xKc/mLJtkj86oJMWQ=
 ```
