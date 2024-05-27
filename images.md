@@ -2,7 +2,7 @@
 
 Red Hat Enterprise Linux
 ```
-image: projects/tmm-instruqt-11-26-2021/global/images/rhel-9-3-11-14-23
+image: projects/tmm-instruqt-11-26-2021/global/images/rhel-9-4-05-27-24
 ```
 
 Red Hat Enterprise Linux (EUS)
