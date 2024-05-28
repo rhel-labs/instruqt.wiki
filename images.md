@@ -24,4 +24,8 @@ image: projects/tmm-instruqt-11-26-2021/global/images/satellite-advanced-server-
 
 ## Satellite Advanced Images
 ```
+image: projects/tmm-instruqt-11-26-2021/global/images/satellite-advanced-server-05-06-24
+image: projects/tmm-instruqt-11-26-2021/global/images/satellite-lab-client1-05-01-24
+image: projects/tmm-instruqt-11-26-2021/global/images/satellite-advanced-server-2-04-25-24-2
+image: projects/tmm-instruqt-11-26-2021/global/images/satellite-advanced-capsule-04-26-24
 ```
