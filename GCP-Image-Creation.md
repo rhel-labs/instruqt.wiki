@@ -159,3 +159,8 @@ myee-satellite-client
   ]
 }
 ```
+
+## Uninstall `dnf-automatic`
+```
+dnf remove dnf-automatic -y
+```
