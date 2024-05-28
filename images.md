@@ -15,9 +15,13 @@ Red Hat Enterprise Linux with virt
 image: projects/tmm-instruqt-11-26-2021/global/images/virt-rhel-9-3-11-17-23-v2
 ```
 
-## Satellite Images
+## Satellite Basics Images
 ```
-image: projects/tmm-instruqt-11-26-2021/global/images/satellite-lab-client1-11-22-23
-image: projects/tmm-instruqt-11-26-2021/global/images/satellite-lab-client2-11-22-23
-image: projects/tmm-instruqt-11-26-2021/global/images/satellite-lab-11-22-23
+image: projects/tmm-instruqt-11-26-2021/global/images/satellite-lab-client1-05-27-24
+image: projects/tmm-instruqt-11-26-2021/global/images/satellite-lab-client2-05-27-24
+image: projects/tmm-instruqt-11-26-2021/global/images/satellite-advanced-server-05-27-24-2
+```
+
+## Satellite Advanced Images
+```
 ```
