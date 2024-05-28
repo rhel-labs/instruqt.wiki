@@ -1,19 +1,6 @@
 ## What is it?
 An image of RHEL containing KVM is used for a subset of labs. In other words, virtual machines are nested in VMs provisioned in Instruqt for some labs.
 
-## Current virt image
-
-```
-projects/tmm-instruqt-11-26-2021/global/images/virt-rhel-9-2-08-03-23-4
-```
-### October 11, 2023
-
-This update enables logging in as root on the `rhel07` vm. This simplifies the `in-place-upgrades` lab.
-
-```
-virt-rhel-9-2-10-11-23-2
-```
-
 ## Nested virtualization labs
 This is a list of labs that currently use the virt image.
 
