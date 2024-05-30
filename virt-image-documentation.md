@@ -11,7 +11,7 @@ networking-basics
 imagebuilder-service
 
 ## Image creation process
-1) Create image in Insights Image Builder. 
+1) Create image in Insights Image Builder.
 2) Add extra software from this [list](https://github.com/rhel-labs/instruqt/wiki/GCP-Image-Creation#virt-image-compose).
 3) Export image to TMM GCP project `tmm-instruqt-11-26-2021`.
 4) Sanity check the image by logging into it. Provision a VM from the image in GCP.
@@ -34,9 +34,9 @@ imagebuilder-service
         - `upgraded09`
     4) Check that these qcow2 VMs have been imported into the `virtual machines` application in Web Console. If not, import them. **Make sure each VM is using an e1000 NIC.**
     5) Set the rhel user credentials to `redhat`.
-    
-    ## Virt image scripting 
-    
+
+    ## Virt image scripting
+
     #### Hosts file
     Virt images require a special set up script. The `setup-<hostname>` script must contain the following
         - `virsh start <vm name>`
@@ -76,3 +76,6 @@ imagebuilder-service
     The `cmd` key-value pair creates a tab in Instruqt that creates an SSH session with the VM.
 ## Software
 See [this page](https://github.com/rhel-labs/instruqt/wiki/GCP-Image-Creation#virt-image-compose)
+
+## Updates
+Update the guest VMs before updating the host.
