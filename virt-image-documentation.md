@@ -79,3 +79,8 @@ See [this page](https://github.com/rhel-labs/instruqt/wiki/GCP-Image-Creation#vi
 
 ## Updates
 Update the guest VMs before updating the host.
+
+If VM fails to connect to the internet after the update, run the following.
+```
+nmcli dev con enp1s0
+```
