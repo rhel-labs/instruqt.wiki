@@ -68,3 +68,9 @@ gcloud compute instances create satellite \
 ```bash
 dnf install -y rhel-system-roles
 ```
+
+# Install dnsmasq
+
+```bash
+dnf install -y dnsmasq
+```
