@@ -74,3 +74,7 @@ dnf install -y rhel-system-roles
 ```bash
 dnf install -y dnsmasq
 ```
+# Add dns to Wired Connection 1
+```bash
+nmcli connection modify Wired\ connection\ 1 ipv4.dns 192.0.2.1,8.8.8.8
+```
