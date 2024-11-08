@@ -85,3 +85,15 @@ Add these to `/etc/sysctl.conf`
 net.ipv4.ip_forward = 1
 net.ipv6.conf.all.forwarding = 1
 ```
+
+# Tell dnsmasq to handle wg requests
+Create `/etc/dnsmasq.d/wg0.conf`
+```
+interface=wg0
+expand-hosts
+domain=lab
+server=8.8.8.8
+server=8.8.8.4
+address=/lab/127.0.0.1
+address=/lab/192.0.2.1
+```
