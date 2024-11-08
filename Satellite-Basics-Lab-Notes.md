@@ -78,3 +78,10 @@ dnf install -y dnsmasq
 ```bash
 nmcli connection modify Wired\ connection\ 1 ipv4.dns 192.0.2.1,8.8.8.8
 ```
+
+# Enable forwarding
+Add these to `/etc/sysctl.conf`
+```bash
+net.ipv4.ip_forward = 1
+net.ipv6.conf.all.forwarding = 1
+```
