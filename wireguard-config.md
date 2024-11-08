@@ -105,3 +105,8 @@ wg0                 57a21226-fbc3-40e7-a086-1f0ae09b9c1f  wireguard  wg0
 [root@capsule wireguard]# cat publickey
 uTwxPNMJEn0ArFXxZN8VhZIqo1xKc/mLJtkj86oJMWQ=
 ```
+## Open 51820/udp on the server
+
+```
+firewall-cmd --add-port="51820/udp"
+```
