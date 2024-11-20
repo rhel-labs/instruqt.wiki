@@ -19,7 +19,7 @@ image: projects/tmm-instruqt-11-26-2021/global/images/virt-rhel-9-5-11-15-24
 ```
 image: projects/tmm-instruqt-11-26-2021/global/images/satellite-lab-client1-05-27-24
 image: projects/tmm-instruqt-11-26-2021/global/images/satellite-lab-client2-05-27-24
-image: projects/tmm-instruqt-11-26-2021/global/images/satellite-advanced-server-05-27-24-2
+image: projects/tmm-instruqt-11-26-2021/global/images/satellite-server-11-8-24
 ```
 
 ## Satellite Advanced Images
