@@ -12,7 +12,7 @@ image: projects/tmm-instruqt-11-26-2021/global/images/rhel-9-0-eus-2024-01-09
 
 Red Hat Enterprise Linux with virt
 ```
-image: projects/tmm-instruqt-11-26-2021/global/images/[virt-rhel-9-5-11-26-24](https://console.cloud.google.com/compute/imagesDetail/projects/tmm-instruqt-11-26-2021/global/images/virt-rhel-9-5-11-26-24?project=tmm-instruqt-11-26-2021)
+image: projects/tmm-instruqt-11-26-2021/global/images/virt-rhel-9-5-11-26-24
 ```
 
 ## Satellite Basics Images
