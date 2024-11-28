@@ -97,3 +97,9 @@ server=8.8.8.4
 address=/lab/127.0.0.1
 address=/lab/192.0.2.1
 ```
+
+# Set the tuning to development
+
+```
+satellite-installer --tuning development
+```
