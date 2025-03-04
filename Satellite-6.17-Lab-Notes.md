@@ -46,7 +46,7 @@ reboot
 ## Install extra software
 
 ```bash
-dnf install -y dnsmasq wireguard-tools rhel-system-roles
+dnf install -y dnsmasq wireguard-tools rhel-system-roles wget
 ```
 
 ## Set DNS
