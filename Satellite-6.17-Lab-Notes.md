@@ -73,10 +73,10 @@ hostnamectl set-hostname satellite.lab
 exec bash
 ```
 
-Add `satellite.lab` to /etc/hosts 
+Add `satellite.lab` to /etc/hosts
 
-![[Pasted image 20250304100918.png]]
-![[Pasted image 20250304101017.png]]
+![](/etc-hosts-1.png)
+![](/etc-hosts-2.png)
 
 ## Tell dnsmasq to handle wg requests
 
