@@ -1,0 +1,93 @@
+## Provision VM
+
+```
+gcloud compute instances create satellite-6-17-v2 \
+--project=tmm-instruqt-11-26-2021 \
+--zone=us-central1-b \
+--machine-type=e2-standard-8 \
+--network-interface=network-tier=PREMIUM,stack-type=IPV4_ONLY,subnet=default \
+--maintenance-policy=MIGRATE \
+--provisioning-model=STANDARD \
+--service-account=866520833223-compute@developer.gserviceaccount.com \
+--scopes=https://www.googleapis.com/auth/devstorage.read_only,https://www.googleapis.com/auth/logging.write,https://www.googleapis.com/auth/monitoring.write,https://www.googleapis.com/auth/service.management.readonly,https://www.googleapis.com/auth/servicecontrol,https://www.googleapis.com/auth/trace.append \
+--tags=https-server \
+--create-disk=auto-delete=yes,boot=yes,device-name=satellite-6-17-v2,image=projects/tmm-instruqt-11-26-2021/global/images/composer-api-e44d673b-7c92-43ca-add2-e373b83829aa-copy,mode=rw,size=502,type=pd-balanced \
+--no-shielded-secure-boot \
+--shielded-vtpm \
+--shielded-integrity-monitoring \
+--labels=goog-ec-src=vm_add-gcloud \
+--reservation-affinity=any
+```
+
+## Upload Manifest and 6.17 pre-release ISO
+```bash
+myee@MacBookPro ~> gcloud compute scp Downloads/Satellite-6.17-RHEL-9-20250228.n.0-x86_64-dvd.iso --zone "us-central1-b" "satellite-6-17-v2:/tmp/" --project "tmm-instruqt-11-26-2021"
+Satellite-6.17-RHEL-9-20250228.n.0-x86_64-dvd.iso                                           100% 1261MB  20.2MB/s   01:02
+myee@MacBookPro ~> gcloud compute scp Documents/satellite-manifest.zip --zone "us-central1-b" "satellite-6-17-v2:~/" --project "tmm-instruqt-11-26-2021"
+satellite-manifest.zip
+```
+
+## Register the system
+```bash
+subscription-manager register --activationkey=12-5-22-instruqt --org=12451665 --force
+```
+
+## Update the system
+```bash
+dnf upgrade -y
+```
+
+## Reboot
+
+```
+reboot
+```
+
+## Install extra software
+
+```bash
+dnf install -y dnsmasq wireguard-tools rhel-system-roles
+```
+
+## Set DNS
+
+```
+nmcli connection modify Wired\ connection\ 1 ipv4.dns 192.0.2.1,8.8.8.8
+```
+## Enable forwarding
+
+Add these to `/etc/sysctl.conf`
+
+```bash
+net.ipv4.ip_forward = 1
+net.ipv6.conf.all.forwarding = 1
+```
+
+```bash
+sysctl -p
+```
+## Set hostname to satellite.lab
+
+```bash
+hostnamectl set-hostname satellite.lab
+exec bash
+```
+
+Add `satellite.lab` to /etc/hosts 
+
+![[Pasted image 20250304100918.png]]
+![[Pasted image 20250304101017.png]]
+
+## Tell dnsmasq to handle wg requests
+
+Create `/etc/dnsmasq.d/wg0.conf`
+
+```bash
+interface=wg0
+expand-hosts
+domain=lab
+server=8.8.8.8
+server=8.8.8.4
+address=/lab/127.0.0.1
+address=/lab/192.0.2.1
+```
