@@ -118,3 +118,10 @@ hammer repository upload-content --name Satellite --product "Satellite Extras" -
 [[/assets/product-sync.png]]
 
 Make sure the repos are set to `immediate` and not the default `on-demand`.
+
+
+## Enable Satellite Ansible Collection
+
+```
+satellite-maintain packages install -y ansible-collection-redhat-satellite
+```
