@@ -94,3 +94,5 @@ server=8.8.8.4
 address=/lab/127.0.0.1
 address=/lab/192.0.2.1
 ```
+## Offline install from ISO
+![Install Satellite from ISO.](https://docs.redhat.com/en/documentation/red_hat_satellite/6.16/html/installing_satellite_server_in_a_disconnected_network_environment/installing_server_disconnected_satellite#installing-from-the-offline-repositories_satellite)
