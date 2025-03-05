@@ -75,11 +75,11 @@ exec bash
 
 Add `satellite.lab` to /etc/hosts
 
-[[/etc-hosts-1.png]]
+[[/assets/etc-hosts-1.png]]
 
 The result should be as below.
 
-[[/etc-hosts-2.png]]
+[[/assets/etc-hosts-2.png]]
 
 ## Tell dnsmasq to handle wg requests
 
