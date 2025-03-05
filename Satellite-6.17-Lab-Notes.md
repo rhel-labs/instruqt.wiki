@@ -96,3 +96,25 @@ address=/lab/192.0.2.1
 ```
 ## Offline install from ISO
 [Install Satellite from ISO.](https://docs.redhat.com/en/documentation/red_hat_satellite/6.16/html/installing_satellite_server_in_a_disconnected_network_environment/installing_server_disconnected_satellite#installing-from-the-offline-repositories_satellite)
+
+## Repos required from ISO
+
+```
+satellite-maintenance-6.16-for-rhel-9-x86_64-rpms
+satellite-utils-6.16-for-rhel-9-x86_64-rpms
+satellite-client-6-for-rhel-9-x86_64-rpms
+satellite-capsule-6.16-for-rhel-9-x86_64-rpms
+```
+
+Since the above repos aren't available from CDN until GA, will upload from ISO.
+
+Upload from local mounted repo.
+```
+hammer repository upload-content --name Satellite --product "Satellite Extras" --organization "Acme Org" --path /opt/satellite/Satellite/Packages/
+```
+
+## Sync products from CDN
+
+[[/assets/product-sync.png]]
+
+Make sure the repos are set to `immediate` and not the default `on-demand`.
