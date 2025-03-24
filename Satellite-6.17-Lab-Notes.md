@@ -125,8 +125,3 @@ Make sure the repos are set to `immediate` and not the default `on-demand`.
 ```
 satellite-maintain packages install -y ansible-collection-redhat-satellite
 ```
-
-## To-do
-- test rhel 10 bootc image from quay
-- if it works, document steps to create custom repo in satellite
-- document steps to update it
