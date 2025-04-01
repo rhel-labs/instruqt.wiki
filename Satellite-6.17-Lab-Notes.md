@@ -126,6 +126,9 @@ satellite-maintain packages install -y ansible-collection-redhat-satellite
 ```
 
 ## Satellite-2
+Upload the dvd to satellite-2.lab.
+Change the hostname to `satellite-2.lab`.
+Update `/etc/hosts/` to reflect `satellite-2.lab`.
 ```
 mkdir -p /media/sat6
 mount -o loop sat6-DVD.iso /media/sat6
