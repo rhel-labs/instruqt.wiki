@@ -126,3 +126,11 @@ satellite-maintain packages install -y ansible-collection-redhat-satellite
 ```
 
 ## Satellite-2
+```
+mkdir -p /media/sat6
+mount -o loop sat6-DVD.iso /media/sat6
+cd /media/sat6/
+```
+```
+./install_packages --nogpgsigs
+```
