@@ -24,7 +24,6 @@ gcloud compute instances create satellite-6-17-v2 \
 myee@MacBookPro ~> gcloud compute scp Downloads/Satellite-6.17-RHEL-9-20250228.n.0-x86_64-dvd.iso --zone "us-central1-b" "satellite-6-17-v2:/tmp/" --project "tmm-instruqt-11-26-2021"
 Satellite-6.17-RHEL-9-20250228.n.0-x86_64-dvd.iso                                           100% 1261MB  20.2MB/s   01:02
 myee@MacBookPro ~> gcloud compute scp Documents/satellite-manifest.zip --zone "us-central1-b" "satellite-6-17-v2:~/" --project "tmm-instruqt-11-26-2021"
-satellite-manifest.zip
 ```
 
 ## Register the system
@@ -125,3 +124,5 @@ Make sure the repos are set to `immediate` and not the default `on-demand`.
 ```
 satellite-maintain packages install -y ansible-collection-redhat-satellite
 ```
+
+## Satellite-2
