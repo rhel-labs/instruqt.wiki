@@ -103,3 +103,11 @@ address=/lab/192.0.2.1
 ```
 satellite-installer --tuning development
 ```
+
+# Install Insights advisor for Satellite
+
+```
+podman login registry.redhat.io
+podman pull registry.redhat.io/satellite/iop-advisor-engine-rhel9:6.17
+satellite-installer --foreman-plugin-rh-cloud-enable-iop-advisor-engine true
+```
