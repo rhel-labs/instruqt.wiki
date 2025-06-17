@@ -1,3 +1,7 @@
+# RHEL 10 Image Builder Blueprint
+
+June 17, 2025
+
 ```
 {
   "content_sources": [],
