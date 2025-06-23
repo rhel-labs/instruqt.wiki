@@ -27,11 +27,11 @@ firewall-cmd --runtime-to-permanent
 ```
 subscription-manager repos --disable "*"
 
-subscription-manager repos --enable=rhel-8-for-x86_64-baseos-rpms --enable=rhel-8-for-x86_64-appstream-rpms --enable=satellite-6.12-for-rhel-8-x86_64-rpms --enable=satellite-maintenance-6.12-for-rhel-8-x86_64-rpms
-
-subscription-manager repos --enable=rhel-8-for-x86_64-baseos-rpms --enable=rhel-8-for-x86_64-appstream-rpms --enable=satellite-6.13-for-rhel-8-x86_64-rpms --enable=satellite-maintenance-6.13-for-rhel-8-x86_64-rpms
-
-dnf module enable satellite:el8
+subscription-manager repos \
+--enable=rhel-9-for-x86_64-baseos-rpms \
+--enable=rhel-9-for-x86_64-appstream-rpms \
+--enable=satellite-6.17-for-rhel-9-x86_64-rpms \
+--enable=satellite-maintenance-6.17-for-rhel-9-x86_64-rpms
 
 dnf update -y
 dnf install satellite
