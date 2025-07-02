@@ -141,3 +141,7 @@ cd /media/sat6/
 ```
 satellite-installer --scenario satellite --foreman-initial-organization "Acme Org" --foreman-initial-location "Kicking_Horse" --foreman-initial-admin-username admin --foreman-initial-admin-password bc31c9a6-9ff0-11ec-9587-00155d1b0702 --tuning development
 ```
+## RHDP Notes
+- create an activation key to register Satellite to itself. Make sure the Satellite repo is enabled. 
+- to update the server, unregister the satellite server, then run `mv /etc/rhsm/rhsm.conf.bak /etc/rhsm/rhsm.conf`
+- to clear bash history, run `cat /dev/null > ~/.bash_history && history -c && exit`
