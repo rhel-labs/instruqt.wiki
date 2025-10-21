@@ -5,7 +5,7 @@
 The `google-guest-agent` will periodically reset the hostname and edit the `/etc/hosts`. Remove it.
 
 ```bash
-dnf remove -y google-guest-agent
+dnf remove -y google*
 ```
 
 ## Register the system
