@@ -45,7 +45,7 @@ cd /media/sat/
 ```bash
 satellite-installer --scenario satellite \
 --foreman-initial-organization "Acme Org" \
---foreman-initial-location "Kicking_Horse" \
+--foreman-initial-location "Vancouver" \
 --foreman-initial-admin-username admin \
 --foreman-initial-admin-password bc31c9a6-9ff0-11ec-9587-00155d1b0702 \
 --tuning development \
