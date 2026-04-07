@@ -63,3 +63,13 @@ satellite-installer --scenario satellite \
 ```bash
 satellite-installer --scenario satellite --enable-iop
 ```
+
+## Install the latest cvemap
+
+```bash
+curl -o cvemap.xml https://security.access.redhat.com/data/meta/v1/cvemap.xml
+```
+
+```bash
+cp cvemap.xml /var/lib/foreman/
+```
