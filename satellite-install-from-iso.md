@@ -73,3 +73,17 @@ curl -o cvemap.xml https://security.access.redhat.com/data/meta/v1/cvemap.xml
 ```bash
 cp cvemap.xml /var/lib/foreman/
 ```
+
+## Upload satellite extras from the ISO
+
+```bash
+hammer product create --name "Satellite Maintenance" --organization "Acme Org"
+```
+
+```bash
+hammer repository create --name "Satellite Maintenance 6.19" --product "Satellite Maintenance" --organization "Acme Org" --content-type yum
+```
+
+```bash
+hammer repository upload-content --path Packages/ --content-type rpm --organization "Acme Org" --product "Satellite Maintenance" --name "Red Hat Satellite 6.19"
+```
